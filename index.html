@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="gsw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De Christöphli vo Niederurne 🚗</title>
+  <style>
+    :root {
+      --swiss-red: #ff0000;
+      --swiss-white: #ffffff;
+      --aargau-yellow: #ffd700;
+      --dark: #1a1a1a;
+      --card-bg: #fff8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+      background: repeating-linear-gradient(
+        45deg,
+        #ff0000 0px, #ff0000 20px,
+        #ffffff 20px, #ffffff 40px
+      );
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--swiss-red);
+      color: var(--swiss-white);
+      border-radius: 20px;
+      padding: 30px 20px 20px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+      border: 6px solid #800000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '🇨🇭';
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.08;
+      top: -10px; left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 3rem);
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    .hero .subtitle {
+      margin-top: 10px;
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      color: #ffe0e0;
+    }
+
+    .car-animation {
+      font-size: 2.5rem;
+      display: inline-block;
+      animation: drive 4s linear infinite;
+      margin-top: 12px;
+    }
+
+    @keyframes drive {
+      0%   { transform: translateX(-120px); }
+      100% { transform: translateX(120px); }
+    }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border: 3px dashed var(--swiss-red);
+      box-shadow: 4px 4px 0 var(--swiss-red);
+    }
+
+    .info-box h2 { color: var(--swiss-red); margin-bottom: 10px; font-size: 1.4rem; }
+    .info-box p  { line-height: 1.7; color: #333; }
+
+    .highlight { background: var(--aargau-yellow); padding: 2px 6px; border-radius: 4px; }
+
+    /* ── FORM ── */
+    .review-form {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 3px solid var(--swiss-red);
+      box-shadow: 6px 6px 0 #800000;
+    }
+
+    .review-form h2 {
+      color: var(--swiss-red);
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--swiss-red);
+    }
+
+    textarea { resize: vertical; min-height: 110px; }
+
+    /* Star Rating */
+    .star-group { display: flex; gap: 8px; margin-bottom: 16px; }
+
+    .star-group input[type="radio"] { display: none; }
+
+    .star-group label {
+      font-size: 2.2rem;
+      cursor: pointer;
+      color: #ccc;
+      margin-bottom: 0;
+      transition: color 0.15s, transform 0.15s;
+    }
+
+    .star-group input[type="radio"]:checked ~ label,
+    .star-group label:hover,
+    .star-group label:hover ~ label {
+      color: var(--aargau-yellow);
+      text-shadow: 0 0 8px orange;
+    }
+
+    /* Reverse trick for CSS-only star hover */
+    .star-group { flex-direction: row-reverse; justify-content: flex-end; }
+
+    .star-group label:hover,
+    .star-group label:hover ~ label {
+      color: var(--aargau-yellow);
+    }
+
+    .star-group input[type="radio"]:checked ~ label {
+      color: var(--aargau-yellow);
+    }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: var(--swiss-red);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(255,0,0,0.4);
+    }
+
+    .btn-submit:hover { background: #cc0000; transform: scale(1.02); }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* ── REVIEWS ── */
+    .reviews-section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      border: 3px solid var(--swiss-red);
+      box-shadow: 6px 6px 0 #800000;
+    }
+
+    .reviews-section h2 {
+      color: var(--swiss-red);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .review-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border-left: 5px solid var(--swiss-red);
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.08);
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1); }
+    }
+
+    .review-card .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .review-card .reviewer { font-weight: bold; color: #333; }
+    .review-card .canton-tag {
+      background: var(--aargau-yellow);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.8rem;
+      color: #5a4000;
+      font-weight: bold;
+    }
+
+    .review-card .stars { font-size: 1.2rem; color: var(--aargau-yellow); }
+    .review-card .text { color: #444; line-height: 1.6; font-size: 0.97rem; }
+
+    .empty-msg {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+      padding: 20px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--swiss-white);
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+      font-size: 0.88rem;
+      padding-bottom: 20px;
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1a1a1a;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.4s cubic-bezier(.175,.885,.32,1.275), opacity 0.4s;
+      opacity: 0;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>🚗 De Christöphli vo Niederurne 🚗</h1>
+    <p class="subtitle">
+      Dä legendäri Chauffeur &amp; Tour-Guide vom schönschte Dorf vo de ganzi Wält<br>
+      <em>(nämlech Niederurne, Kanton Glarus – nöd Aargau! 😤)</em>
+    </p>
+    <div class="car-animation">🚙💨</div>
+  </header>
+
+  <!-- INFO BOX -->
+  <section class="info-box">
+    <h2>🗺️ D'Autotour – Was isch das eigentlech?</h2>
+    <p>
+      Christöphli bietet exklusive <strong>Autotoure</strong> an – speziell entwicklet für d'arme
+      Sele us em <span class="highlight">🐭 Kanton Aargau</span>, wo noch nie öbis Schöns gsee händ.
+      Er nimmt euch mit in sinem legendäre <em>Familienauto</em> (Bj. unklar, TÜV noch unklarer)
+      dür d'Wunder vo Niederurne: de legendäri Dorfbrunne, de Parkplatz bim Coop,
+      und – wenn de Christöphli guet druf isch – <strong>sogar dür de Wald</strong>! 🌲<br><br>
+      Buchig jetzt! Plätze sind limitiert (es isch halt es normale Auto).
+    </p>
+  </section>
+
+  <!-- REVIEW FORM -->
+  <section class="review-form">
+    <h2>✍️ Dini Bewertung – Sag was de denksch!</h2>
+    <form id="reviewForm" novalidate>
+
+      <label for="name">Dini Name (oder Spitzname, mir fragid nüme nach) 👤</label>
+      <input type="text" id="name" placeholder="z.B. Fritz Müller-Nötzli" maxlength="60" />
+
+      <label for="canton">Wo chunsch du har? 📍</label>
+      <select id="canton">
+        <option value="" disabled selected>-- Wähl dini Heimat --</option>
+        <option value="Zürich">Zürich (oho, de grosse Kanton!)</option>
+        <option value="Bern">Bern (langsam, aber herzlech)</option>
+        <option value="Luzern">Luzern (schön, aber no immer nöd Züri)</option>
+        <option value="Aargau">🐭 Aargau (oj oj oj…)</option>
+        <option value="Basel">Basel (oder Basel-Stadt? oder beides?)</option>
+        <option value="Glarus">Glarus (Heimat vo Christöphli! 🎉)</option>
+        <option value="Schwyz">Schwyz (Urkanton represent!)</option>
+        <option value="Uri">Uri (de Nachbar, grüessech)</option>
+        <option value="Graubünden">Graubünden (Schokolade-Land)</option>
+        <option value="Wallis">Wallis (Chalets &amp; Wii 🍷)</option>
+        <option value="Tessin">Tessin (Pizza &amp; Sonneschii 🍕)</option>
+        <option value="Anderswo">Anderswo (no schlimmer als Aargau)</option>
+      </select>
+
+      <label>Wieviel Sterne verdient de Christöphli? ⭐</label>
+      <div class="star-group" id="starGroup" role="radiogroup" aria-label="Sternebewertung">
+        <input type="radio" name="stars" id="s5" value="5" /><label for="s5" title="5 Sterne">⭐</label>
+        <input type="radio" name="stars" id="s4" value="4" /><label for="s4" title="4 Sterne">⭐</label>
+        <input type="radio" name="stars" id="s3" value="3" /><label for="s3" title="3 Sterne">⭐</label>
+        <input type="radio" name="stars" id="s2" value="2" /><label for="s2" title="2 Sterne">⭐</label>
+        <input type="radio" name="stars" id="s1" value="1" /><label for="s1" title="1 Stern">⭐</label>
+      </div>
+
+      <label for="review">Dini Meinig zur Autotour 💬</label>
+      <textarea id="review" placeholder="Z.B.: «De Christöphli isch so guet, er het sogar de richtige Gang igschaltet!» oder «Ich han am Parkplatz vom Coop echti Tröhne gweint vor Begeischterig.»" maxlength="500"></textarea>
+
+      <button type="submit" class="btn-submit">
+        🚗 Bewertung abschicke! (Gratis, wie d'Autotour fast isch)
+      </button>
+    </form>
+  </section>
+
+  <!-- REVIEWS LIST -->
+  <section class="reviews-section">
+    <h2>💬 Was d'Lüüt säged</h2>
+    <div id="reviewsList"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 De Christöphli vo Niederurne | Kei Haftung für Schwindel, Begeischterig oder plötzlichi Lust uf Niederurne. 🇨🇭</p>
+    <p style="margin-top:6px;">Powered by echtem Glarner Schabziger-Energie 🧀</p>
+  </footer>
+
+</div><!-- /container -->
+
+<!-- TOAST -->
+<div id="toast">✅ Merci! Dini Bewertung isch aagchoo!</div>
+
+<script>
+  const STORAGE_KEY = 'chiben_reviews_v1';
+
+  const funnyAargauComments = [
+    'Wow, sogar öpper us em Aargau isch begeischteret! 🐭',
+    'Aargauer im Haus! Hoffentlech händ ihr d\'Chäs nöd mitzoge. 🧀',
+    'Es Aargauer Müsli hat gsprochen. Merci! 🐭',
+    'De Christöphli freut sich über alli Gäst – sogar us em Aargau! 😄',
+  ];
+
+  const defaultReviews = [
+    {
+      name: 'Hansruedi Fröhlich',
+      canton: 'Aargau',
+      stars: 5,
+      text: 'Ich bi us em Aargau und han noch nie öbis so Beeindruckends gsee wie de Dorfbrunne vo Niederurne. Han glückt gweint. 10/10 würd wieder choo!',
+    },
+    {
+      name: 'Vreni Schär-Meier',
+      canton: 'Zürich',
+      stars: 4,
+      text: 'De Christöphli isch en super Chauffeur. Er het mich nur einmal fast bi dr Kreuzung vergässe, aber das gits. De Parkplatz bim Coop isch e wahri Attraktion gsi!',
+    },
+    {
+      name: 'Klaus-Dieter Müsli',
+      canton: 'Aargau',
+      stars: 5,
+      text: 'Als stolzer Aargauer muss ich säge: Das isch besser als alles was mir im Aargau händ. Und mir händ… äh… mir händ… jedenfalls war d\'Autotour super!',
+    },
+  ];
+
+  function loadReviews() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : null;
+    } catch { return null; }
+  }
+
+  function saveReviews(reviews) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews)); } catch {}
+  }
+
+  function starsHtml(n) {
+    return '⭐'.repeat(n) + (n < 5 ? '<span style="opacity:.25">' + '⭐'.repeat(5 - n) + '</span>' : '');
+  }
+
+  function renderReviews(reviews) {
+    const list = document.getElementById('reviewsList');
+    if (!reviews.length) {
+      list.innerHTML = '<p class="empty-msg">Nöd Bewertunge bis jetzt… Sii de Erschti! 🚗</p>';
+      return;
+    }
+    list.innerHTML = reviews.map(r => {
+      const aargauNote = r.canton === 'Aargau'
+        ? `<br><small style="color:#8b6914;font-style:italic">${funnyAargauComments[Math.floor(Math.random() * funnyAargauComments.length)]}</small>`
+        : '';
+      return `
+        <div class="review-card">
+          <div class="meta">
+            <span class="reviewer">👤 ${escHtml(r.name || 'Anonymi Chnöpfli')}</span>
+            <span class="canton-tag">📍 ${escHtml(r.canton || '???')}</span>
+          </div>
+          <div class="stars">${starsHtml(r.stars)}</div>
+          <p class="text">${escHtml(r.text)}${aargauNote}</p>
+        </div>`;
+    }).join('');
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  // Init
+  let reviews = loadReviews();
+  if (!reviews) {
+    reviews = defaultReviews;
+    saveReviews(reviews);
+  }
+  renderReviews(reviews);
+
+  // Form submit
+  document.getElementById('reviewForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name   = document.getElementById('name').value.trim();
+    const canton = document.getElementById('canton').value;
+    const starsEl = document.querySelector('input[name="stars"]:checked');
+    const text   = document.getElementById('review').value.trim();
+
+    if (!canton) { showToast('⚠️ Sag uns bitte wo du har chunsch!'); return; }
+    if (!starsEl) { showToast('⚠️ Bitte gib em Christöphli mindestens 1 Stern!'); return; }
+    if (!text)   { showToast('⚠️ Schrib eppis – Christöphli liestds!'); return; }
+
+    const newReview = {
+      name: name || 'Anonymi Chnöpfli',
+      canton,
+      stars: parseInt(starsEl.value, 10),
+      text,
+    };
+
+    reviews.unshift(newReview);
+    saveReviews(reviews);
+    renderReviews(reviews);
+
+    const isAargau = canton === 'Aargau';
+    showToast(isAargau
+      ? '🐭 Merci, Aargauer! Dini Meinig zählt… fast!'
+      : '✅ Merci vielmal! De Christöphli freut sich!');
+
+    this.reset();
+  });
+</script>
+</body>
+</html>
