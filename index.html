@@ -338,10 +338,10 @@
 
       <label>Wieviel Sterne verdient de Christöphli? ⭐</label>
       <div class="star-group" id="starGroup" role="radiogroup" aria-label="Sternebewertung">
-        <input type="radio" name="stars" id="s5" value="5" /><label for="s5" title="5 Stern">⭐</label>
-        <input type="radio" name="stars" id="s4" value="4" /><label for="s4" title="4 Stern">⭐</label>
-        <input type="radio" name="stars" id="s3" value="3" /><label for="s3" title="3 Stern">⭐</label>
-        <input type="radio" name="stars" id="s2" value="2" /><label for="s2" title="2 Stern">⭐</label>
+        <input type="radio" name="stars" id="s5" value="5" /><label for="s5" title="5 Sterne">⭐</label>
+        <input type="radio" name="stars" id="s4" value="4" /><label for="s4" title="4 Sterne">⭐</label>
+        <input type="radio" name="stars" id="s3" value="3" /><label for="s3" title="3 Sterne">⭐</label>
+        <input type="radio" name="stars" id="s2" value="2" /><label for="s2" title="2 Sterne">⭐</label>
         <input type="radio" name="stars" id="s1" value="1" /><label for="s1" title="1 Stern">⭐</label>
       </div>
 
@@ -419,7 +419,7 @@
   function renderReviews(reviews) {
     const list = document.getElementById('reviewsList');
     if (!reviews.length) {
-      list.innerHTML = '<p class="empty-msg">No Bewertunge bis jetzt… Sii de Erschti! 🚗</p>';
+      list.innerHTML = '<p class="empty-msg">Nöd Bewertunge bis jetzt… Sii de Erschti! 🚗</p>';
       return;
     }
     list.innerHTML = reviews.map(r => {
